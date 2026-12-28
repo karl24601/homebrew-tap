@@ -9,7 +9,7 @@ brew tap karl24601/tap
 brew install --cask karl24601/tap/bibliotheca
 ```
 
-Homebrew 会按 [Cask](Casks/bibliotheca.rb) 中的 SHA-256 校验下载文件。1.0.0 仅使用本地签名，未经 Apple 公证，尚未在 Mac 上完成实机验证。首次打开前请阅读 [Mac 使用说明](https://github.com/karl24601/Bibliotheca/blob/main/MAC.md)。
+Homebrew 会按 [Cask](Casks/bibliotheca.rb) 中的 SHA-256 校验下载文件。1.0.0 仅使用本地签名，未经 Apple 公证。首次打开前请阅读 [Mac 使用说明](https://github.com/karl24601/Bibliotheca/blob/main/MAC.md)。
 
 ## 更新与卸载
 
