@@ -1,34 +1,23 @@
-# Bibliotheca · Homebrew Tap
+# Bibliotheca for Homebrew
 
-自建 Tap，适用 Apple Silicon 原生 Homebrew。应用最低要求 macOS 13，Homebrew 自身的[系统要求](https://docs.brew.sh/Installation)也须满足。仅提供 ARM64，未提供 Intel 版本。
+[Bibliotheca](https://github.com/karl24601/Bibliotheca) 是一款本地文献管理软件。此 Tap 仅提供 Apple Silicon 版，要求 macOS 13 或更高版本。
 
-## 安装与核验
-
-先审阅 [Cask](Casks/bibliotheca.rb) 和[发布页](https://github.com/karl24601/Bibliotheca/releases/tag/v1.0.0)的校验值。安装使用全名，避免同名冲突。Homebrew 下载时会校验 ZIP 的 SHA-256。请先备份已有书库，并退出已安装的程序。
+## 安装
 
 ```sh
 brew tap karl24601/tap
-brew info --cask karl24601/tap/bibliotheca
 brew install --cask karl24601/tap/bibliotheca
-codesign --verify --deep --strict --verbose=2 /Applications/Bibliotheca.app
 ```
 
-默认安装位置如上。若自定义应用目录，请替换路径。手动下载时在 ZIP 所在目录执行以下命令，将结果与发布页和 Cask 相互核对。
-
-```sh
-shasum -a 256 Bibliotheca-1.0.0-macOS-arm64.zip
-```
-
-预期为 `171f01fad6ced5edda82be2354315e227f4cc6adf23f9fa2377b24c124eea4aa`。此版本只有 ad hoc 签名，无 Developer ID 和 Apple 公证。Linux 静态检查已完成，尚无 Apple 原生验签和实机启动结果。即使哈希匹配，macOS 也可能阻止启动。若校验失败或系统拦截，请停止并向维护者报告，保留安全设置。
+Homebrew 会按 [Cask](Casks/bibliotheca.rb) 中的 SHA-256 校验下载文件。1.0.0 仅使用本地签名，未经 Apple 公证，尚未在 Mac 上完成实机验证。首次打开前请阅读 [Mac 使用说明](https://github.com/karl24601/Bibliotheca/blob/main/MAC.md)。
 
 ## 更新与卸载
 
+先退出应用并备份书库，再运行：
+
 ```sh
 brew update
-brew outdated --cask karl24601/tap/bibliotheca
 brew upgrade --cask karl24601/tap/bibliotheca
 ```
 
-卸载使用 `brew uninstall --cask karl24601/tap/bibliotheca`。此 Cask 不清理用户目录。数据位于 `~/Library/Application Support/Bibliotheca/Data`，外部书库另行备份。
-
-维护时先发布新 ZIP，再更新 Cask 的版本、URL 和实际哈希。参考 [Taps](https://docs.brew.sh/Taps)、[维护 Tap](https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap) 和 [Cask Cookbook](https://docs.brew.sh/Cask-Cookbook)。
+卸载使用 `brew uninstall --cask karl24601/tap/bibliotheca`。卸载后，`~/Library/Application Support/Bibliotheca/Data` 中的数据仍会保留。
