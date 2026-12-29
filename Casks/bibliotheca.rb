@@ -1,6 +1,6 @@
 cask "bibliotheca" do
   version "1.0.0"
-  sha256 "508c3212e1e60c95dda3080246f5c6ac1882269c3a6c1aef932b15da9484f2e2"
+  sha256 "10fb4c7145960ca6d9c9faa7dc93302c1c1806c4b5abbe2d619e41f6a4e625f6"
 
   url "https://github.com/karl24601/Bibliotheca/releases/download/v#{version}/Bibliotheca-#{version}-macOS-arm64.zip"
   name "Bibliotheca"
@@ -8,7 +8,7 @@ cask "bibliotheca" do
   homepage "https://github.com/karl24601/Bibliotheca"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Bibliotheca.app"
 
