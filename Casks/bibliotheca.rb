@@ -1,6 +1,6 @@
 cask "bibliotheca" do
   version "1.0.0"
-  sha256 "7ab4b19685f47f6e751ef210e67f26d0e863349a07d3809cc640db26cadf8019"
+  sha256 "6187327751f79166bb3751fc206384817d2c1ecec4f52f978b12aa97428899a4"
 
   url "https://github.com/karl24601/Bibliotheca/releases/download/v#{version}/Bibliotheca-#{version}-macOS-arm64.zip"
   name "Bibliotheca"
